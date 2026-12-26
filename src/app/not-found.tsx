@@ -1,0 +1,2 @@
+import { LinkButton, Logo } from "@/components/ui";
+export default function NotFound() { return <main className="mx-auto grid min-h-dvh max-w-md content-center gap-4 p-6"><Logo /><h1 className="display mt-6 text-4xl">This page does not exist</h1><p className="text-muted">It may have been removed, or you may not have access to it.</p><LinkButton href="/home" className="justify-self-start">Go to Home</LinkButton></main>; }

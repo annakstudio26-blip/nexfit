@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --color-pistachio: #b7d99a;
+  --color-ink: #0b0b0b;
+  --color-charcoal: #171917;
+  --color-paper: #f7f8f4;
+  --color-stone: #92978f;
+
+  /* derived from the brand colors */
+  --color-pistachio-soft: #e4f0d8;
+  --color-pistachio-hover: #a8cd88;
+  --color-moss: #3c5a25; /* pistachio dark enough for text on paper */
+  --color-muted: #5a5f57; /* secondary grey dark enough for text on paper */
+  --color-line: #dfe2d9;
+  --color-graphite: #262a25; /* raised surface on charcoal */
+  --color-danger: #a3261b;
+  --color-danger-soft: #fbe9e6;
+
+  --radius-control: 10px;
+  --radius-stage: 20px;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink antialiased; font-size: 0.9375rem; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-moss); outline-offset: 2px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-pistachio); }
+  ::selection { background: var(--color-pistachio); color: var(--color-ink); }
+  dialog::backdrop { background: rgb(11 11 11 / 0.6); }
+  input[type="number"] { -moz-appearance: textfield; }
+}
+
+/* Headlines use Archivo's wide cut, body its normal width. */
+@utility display { font-stretch: 118%; font-weight: 750; letter-spacing: -0.028em; line-height: 1.02; }
+@utility title { font-stretch: 110%; font-weight: 680; letter-spacing: -0.015em; line-height: 1.15; }
+@utility num { font-variant-numeric: tabular-nums; font-stretch: 108%; }
+
+/* Rule of the interface: dark "stage" = your body, movement and data. Paper = reading and input. */
+@utility stage { background: var(--color-charcoal); color: var(--color-paper); border-radius: var(--radius-stage); }
+@utility field {
+  width: 100%; min-height: 2.875rem; padding: 0.625rem 0.875rem; border-radius: var(--radius-control);
+  background: #fff; border: 1px solid #b9beb3; color: var(--color-ink); font-size: 1rem;
+  &:hover { border-color: var(--color-stone); }
+  &:focus { border-color: var(--color-moss); }
+  &[aria-invalid="true"] { border-color: var(--color-danger); }
+}
+
+@keyframes sheet { from { transform: translateY(12px); opacity: 0; } }
+dialog[open] { animation: sheet 180ms ease-out; }
+@keyframes pop { 40% { transform: scale(1.18); } }
+.pop { animation: pop 260ms ease-out; }
+@keyframes shimmer { 50% { opacity: 0.5; } }
+.skeleton { background: #e6e9e0; border-radius: var(--radius-control); animation: shimmer 1.4s ease-in-out infinite; }
+.recharts-surface:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
