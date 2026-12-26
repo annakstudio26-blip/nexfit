@@ -1398,3 +1398,4 @@ do $$ declare monday date := date_trunc('week', current_date)::date; begin
     ('Lift 50 tonnes', 'Move a combined 50,000 kg. Every completed set with weight adds to your total.', 'volume', 50000, false, monday - 7, monday + 34);
 end $$;
 commit;
+select 'NEXFIT is ready: ' || count(*) || ' exercises loaded' as result from public.exercises;
