@@ -1,5 +1,4 @@
 -- NEXFIT: complete database. Run once, in an empty Supabase project (SQL Editor > New query > paste > Run).
-begin;
 
 -- NEXFIT schema. Private body and account data (public.users and the tracking
 -- tables) is kept apart from what other members may see (public.profiles).
@@ -1397,5 +1396,4 @@ do $$ declare monday date := date_trunc('week', current_date)::date; begin
     ('600 active minutes', 'Collect 600 minutes of training over four weeks.', 'minutes', 600, false, monday, monday + 27),
     ('Lift 50 tonnes', 'Move a combined 50,000 kg. Every completed set with weight adds to your total.', 'volume', 50000, false, monday - 7, monday + 34);
 end $$;
-commit;
 select 'NEXFIT is ready: ' || count(*) || ' exercises loaded' as result from public.exercises;
