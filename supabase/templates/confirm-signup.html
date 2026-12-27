@@ -1,0 +1,12 @@
+<!-- Subject: Confirm your NEXFIT account -->
+<div style="background:#f7f8f4;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#0b0b0b">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">
+    <tr><td style="background:#0b0b0b;padding:22px 32px;color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px">NEXFIT</td></tr>
+    <tr><td style="padding:32px">
+      <h1 style="margin:0 0 12px;font-size:26px;line-height:1.2">Your first session is ready</h1>
+      <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#3d413a">Confirm your email address to finish your account and choose your training plan.</p>
+      <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/onboarding" style="display:inline-block;background:#b7d99a;color:#0b0b0b;font-size:16px;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:10px">Confirm my account</a>
+      <p style="margin:24px 0 0;font-size:14px;line-height:1.5;color:#5d6258">You received this because someone registered with this address. If it was not you, ignore this email.</p>
+    </td></tr>
+  </table>
+</div>

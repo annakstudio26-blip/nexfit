@@ -282,6 +282,11 @@
       //   "sender_name": "Admin"
       // },
 
+      "template": {
+        "confirmation": { "subject": "Confirm your NEXFIT account", "content_path": "./supabase/templates/confirm-signup.html" },
+        "recovery": { "subject": "Reset your NEXFIT password", "content_path": "./supabase/templates/reset-password.html" }
+      },
+
       // Uncomment to customize email template
       // "template": {
       //   "invite": {
